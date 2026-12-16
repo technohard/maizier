@@ -1,787 +1,934 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maizier Barid — Software Developer & Full-Stack Web Engineer</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maizier Barid — Software Developer & Full-Stack Web Engineer</title>
+<meta name="description" content="Portofolio Maizier Barid — Software Developer & Full-Stack Web Engineer. Web applications, business management systems, custom software solutions." />
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            neonBlue: '#38bdf8',
-            neonGreen: '#10b981',
-            neonMint: '#34d399',
-            darkBase: '#040d16',
-          },
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Lenis (UMD build exposes global `Lenis`) -->
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<!-- Fonts: Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          body: ['"Plus Jakarta Sans"', 'sans-serif'],
         },
-      },
-    };
-  </script>
-
-  <!-- GSAP + ScrollTrigger CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-  <!-- Lenis Smooth Scroll CDN -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-
-  <style>
-    :root {
-      --bg-dark: #040d16;
-      --glass-bg: rgba(10, 29, 46, 0.48);
-      --glass-border: rgba(56, 189, 248, 0.22);
-      --glass-border-hover: rgba(52, 211, 153, 0.55);
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: #f0f9ff;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.1), transparent 45%);
-    }
-
-    /* Ambient Glowing Orbs */
-    .orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .orb-blue {
-      width: 440px;
-      height: 440px;
-      top: -100px;
-      right: -80px;
-      background: rgba(56, 189, 248, 0.24);
-    }
-
-    .orb-green {
-      width: 420px;
-      height: 420px;
-      bottom: -120px;
-      left: -90px;
-      background: rgba(16, 185, 129, 0.22);
-    }
-
-    .orb-center {
-      width: 340px;
-      height: 340px;
-      top: 42%;
-      left: 55%;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(52, 211, 153, 0.12));
-    }
-
-    /* Glassmorphism Panels */
-    .glass {
-      background: linear-gradient(145deg, rgba(12, 35, 56, 0.58), rgba(6, 20, 34, 0.44));
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 12px 36px -8px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.35s ease,
-                  box-shadow 0.35s ease;
-    }
-
-    .glass-hover:hover {
-      transform: translateY(-4px);
-      border-color: var(--glass-border-hover);
-      box-shadow:
-        0 20px 44px -10px rgba(16, 185, 129, 0.22),
-        0 0 26px -4px rgba(56, 189, 248, 0.22),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .neon-gradient-text {
-      background: linear-gradient(95deg, #38bdf8 0%, #34d399 55%, #6ee7b7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .neon-btn-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35), 0 0 12px rgba(56, 189, 248, 0.25);
-      transition: all 0.3s ease;
-    }
-
-    .neon-btn-primary:hover {
-      box-shadow: 0 0 32px rgba(52, 211, 153, 0.55), 0 0 18px rgba(56, 189, 248, 0.4);
-      transform: translateY(-2px);
-    }
-
-    /* Marquee Strip */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    /* Subtle grid overlay */
-    .bg-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
-    }
-  </style>
-</head>
-<body class="bg-grid selection:bg-emerald-400/30 selection:text-emerald-200">
-  <!-- Ambient Orbs -->
-  <div class="orb orb-blue"></div>
-  <div class="orb orb-green"></div>
-  <div class="orb orb-center"></div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 border-b border-sky-400/15 bg-[#040d16]/70 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
-      <a href="#" class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-emerald-400 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/25">
-          MB
-        </span>
-        <span>Maizier<span class="text-emerald-400">.dev</span></span>
-      </a>
-
-      <nav class="hidden items-center gap-7 text-sm font-medium text-sky-100/80 md:flex">
-        <a href="#about" class="transition hover:text-emerald-300">01. About</a>
-        <a href="#experience" class="transition hover:text-emerald-300">02. Experience</a>
-        <a href="#skills" class="transition hover:text-emerald-300">03. Skills</a>
-        <a href="#portfolio" class="transition hover:text-emerald-300">04. Portfolio</a>
-        <a href="#contact" class="transition hover:text-emerald-300">05. Contact</a>
-      </nav>
-
-      <a href="#contact" class="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:border-sky-400/60 hover:bg-sky-400/15 hover:text-white">
-        Hire Me
-      </a>
-    </div>
-  </header>
-
-  <main class="relative z-10">
-    <!-- HERO SECTION -->
-    <section class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
-        <!-- Left Hero Copy -->
-        <div class="lg:col-span-7 hero-stagger">
-          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md">
-            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-            Available for Freelance &amp; Systems Architecture
-          </div>
-
-          <p class="font-display text-xl font-semibold text-sky-200/90 sm:text-2xl">
-            Hi, I'm
-          </p>
-          <h1 class="mt-1 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
-            <span class="neon-gradient-text">Maizier Barid</span>
-          </h1>
-
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-sky-100/80 sm:text-lg">
-            Software Developer &amp; Full-Stack Web Engineer. I transform business requirements into practical, efficient, and user-friendly software — from accounting systems to SaaS platforms.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="mt-8 flex flex-wrap items-center gap-4">
-            <a href="#contact" class="neon-btn-primary inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950">
-              <span>Hire Me / Start a Project</span>
-              <span aria-hidden="true" class="text-base font-bold">→</span>
-            </a>
-            <a href="#portfolio" class="glass glass-hover inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-sky-100">
-              <span>View Projects</span>
-            </a>
-          </div>
-
-          <!-- Stats Row -->
-          <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
-            <div class="glass rounded-2xl p-4 sm:p-5">
-              <div class="font-display text-2xl font-extrabold text-emerald-400 sm:text-3xl">13</div>
-              <div class="mt-1 text-xs text-sky-200/70 sm:text-sm">Years building</div>
-            </div>
-            <div class="glass rounded-2xl p-4 sm:p-5">
-              <div class="font-display text-2xl font-extrabold text-sky-400 sm:text-3xl">40</div>
-              <div class="mt-1 text-xs text-sky-200/70 sm:text-sm">Projects shipped</div>
-            </div>
-            <div class="glass rounded-2xl p-4 sm:p-5">
-              <div class="font-display text-2xl font-extrabold text-emerald-300 sm:text-3xl">15</div>
-              <div class="mt-1 text-xs text-sky-200/70 sm:text-sm">Tech stack</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Glass Profile Card -->
-        <div class="lg:col-span-5 hero-stagger">
-          <div class="glass glass-hover relative overflow-hidden rounded-3xl p-6 sm:p-7">
-            <div class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-sky-400/25 to-emerald-400/25 blur-2xl"></div>
-
-            <!-- Avatar & Header -->
-            <div class="flex items-center gap-4 border-b border-sky-300/15 pb-5">
-              <div class="relative shrink-0">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
-                  alt="Maizier Barid avatar"
-                  class="h-16 w-16 rounded-2xl border-2 border-emerald-400/50 object-cover shadow-lg shadow-emerald-500/20"
-                />
-                <span
-                  title="Online"
-                  class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#040d16]"
-                >
-                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                </span>
-              </div>
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">Maizier Barid</h2>
-                <p class="font-mono text-xs text-emerald-300">Full-Stack Engineer · ID</p>
-              </div>
-            </div>
-
-            <!-- Spec Key-Values -->
-            <dl class="mt-5 space-y-3 text-sm">
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/40 px-3.5 py-2.5 border border-sky-400/10">
-                <dt class="text-sky-200/65">Role</dt>
-                <dd class="font-medium text-sky-100">Software Developer</dd>
-              </div>
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/40 px-3.5 py-2.5 border border-sky-400/10">
-                <dt class="text-sky-200/65">Focus</dt>
-                <dd class="font-medium text-emerald-300">Web · SaaS · ERP</dd>
-              </div>
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/40 px-3.5 py-2.5 border border-sky-400/10">
-                <dt class="text-sky-200/65">Backend</dt>
-                <dd class="font-mono text-xs text-sky-200">PHP · Laravel · Node.js</dd>
-              </div>
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/40 px-3.5 py-2.5 border border-sky-400/10">
-                <dt class="text-sky-200/65">Frontend</dt>
-                <dd class="font-mono text-xs text-emerald-200">React · Next · Vue</dd>
-              </div>
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/40 px-3.5 py-2.5 border border-sky-400/10">
-                <dt class="text-sky-200/65">Database</dt>
-                <dd class="font-mono text-xs text-sky-200">MySQL · Postgres · Mongo</dd>
-              </div>
-            </dl>
-
-            <!-- Core Stack Pills -->
-            <div class="mt-5 flex flex-wrap gap-2">
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-xs font-medium text-sky-200">Laravel</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-medium text-emerald-200">React</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-xs font-medium text-sky-200">Next.js</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-medium text-emerald-200">Vue</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-xs font-medium text-sky-200">Docker</span>
-            </div>
-
-            <!-- Scroll Prompt -->
-            <a href="#about" class="mt-6 flex items-center justify-center gap-2 border-t border-sky-300/15 pt-4 font-mono text-xs uppercase tracking-widest text-sky-300/75 transition hover:text-emerald-300">
-              <span>Scroll</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARQUEE STRIP -->
-    <section aria-label="Core Solutions Marquee" class="my-8 border-y border-sky-400/20 bg-sky-950/35 py-3.5 backdrop-blur-md">
-      <div class="marquee-wrapper overflow-hidden">
-        <div class="marquee-track items-center gap-6 font-display text-sm font-semibold tracking-wide text-sky-100/90 sm:text-base">
-          <!-- Set 1 -->
-          <span class="text-emerald-300">Business Systems</span>
-          <span class="text-sky-400">•</span>
-          <span>E-Commerce</span>
-          <span class="text-emerald-400">•</span>
-          <span class="text-sky-300">SaaS Platforms</span>
-          <span class="text-emerald-400">•</span>
-          <span>Custom Web Apps</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-emerald-300">ERP</span>
-          <span class="text-sky-400">•</span>
-          <span>API Integrations</span>
-          <span class="text-emerald-400">•</span>
-          <!-- Set 2 (Seamless Loop) -->
-          <span class="text-emerald-300">Business Systems</span>
-          <span class="text-sky-400">•</span>
-          <span>E-Commerce</span>
-          <span class="text-emerald-400">•</span>
-          <span class="text-sky-300">SaaS Platforms</span>
-          <span class="text-emerald-400">•</span>
-          <span>Custom Web Apps</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-emerald-300">ERP</span>
-          <span class="text-sky-400">•</span>
-          <span>API Integrations</span>
-          <span class="text-emerald-400">•</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 — ABOUT -->
-    <section id="about" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <div class="gsap-reveal mb-8">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">01 — About</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Building reliable digital products that solve real business problems.
-        </h2>
-      </div>
-
-      <div class="grid items-center gap-8 lg:grid-cols-12">
-        <!-- Workspace Image Card -->
-        <div class="gsap-reveal lg:col-span-5">
-          <div class="glass glass-hover group overflow-hidden rounded-3xl p-3">
-            <div class="relative overflow-hidden rounded-2xl">
-              <img
-                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
-                alt="Coding workspace"
-                class="h-72 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-80"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#040d16]/90 via-[#040d16]/20 to-transparent"></div>
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-sky-300/20 bg-[#040d16]/75 px-3.5 py-2 backdrop-blur-md">
-                <span class="text-xs font-medium text-sky-100">Coding workspace</span>
-                <span class="font-mono text-[11px] text-emerald-300">Workspace · Late-night builds</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- About Paragraphs -->
-        <div class="gsap-reveal space-y-5 lg:col-span-7">
-          <div class="glass rounded-3xl p-6 sm:p-8 space-y-4 text-base leading-relaxed text-sky-100/85">
-            <p>
-              I'm <strong class="font-semibold text-white">Maizier Barid</strong> — a Software Developer and Full-Stack Web Engineer with experience in building web applications, business management systems, and custom software solutions.
-            </p>
-            <p>
-              My journey in software development has involved working across various technologies and industries — from business administration systems and e-commerce platforms to enterprise applications and modern web-based solutions. I enjoy transforming business requirements into practical, efficient, and user-friendly software.
-            </p>
-            <p class="border-l-2 border-emerald-400 pl-4 text-emerald-100/90">
-              My focus is on building reliable digital products that solve real business problems, improve operational efficiency, and support business growth.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 — EXPERIENCE -->
-    <section id="experience" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <div class="gsap-reveal mb-10">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">— Experience</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Professional Journey
-        </h2>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <!-- Experience 1 -->
-        <article class="gsap-reveal glass glass-hover flex flex-col justify-between rounded-3xl p-6 sm:p-8">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-medium text-emerald-300">
-                March 2011 — Present
-              </span>
-              <span class="font-mono text-xs text-sky-300/80">Trubuz / TechnoHard</span>
-            </div>
-
-            <h3 class="mt-4 font-display text-xl font-bold text-white sm:text-2xl">
-              Software &amp; Web Developer
-            </h3>
-
-            <ul class="mt-5 space-y-2.5 text-sm text-sky-100/85">
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Web application development</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Business management systems</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Desktop application development</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Database architecture</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>API and third-party integrations</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Application maintenance</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Experience 2 -->
-        <article class="gsap-reveal glass glass-hover flex flex-col justify-between rounded-3xl p-6 sm:p-8">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-sky-400/35 bg-sky-400/10 px-3 py-1 font-mono text-xs font-medium text-sky-300">
-                Freelance — Ongoing
-              </span>
-              <span class="font-mono text-xs text-emerald-300/80">Independent Projects</span>
-            </div>
-
-            <h3 class="mt-4 font-display text-xl font-bold text-white sm:text-2xl">
-              Freelance Software Developer
-            </h3>
-
-            <ul class="mt-5 space-y-2.5 text-sm text-sky-100/85">
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Custom web application development</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>E-commerce and booking systems</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Management information systems</span></li>
-              <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Business process automation</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 — SKILLS -->
-    <section id="skills" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <div class="gsap-reveal mb-10">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">03 — Skills</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Technology Stack
-        </h2>
-        <p class="mt-2 max-w-2xl text-sm text-sky-200/75 sm:text-base">
-          A versatile toolkit spanning backend, frontend, databases, and modern dev workflows.
-        </p>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <!-- Backend -->
-        <div class="gsap-reveal glass glass-hover rounded-3xl p-6">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/15 text-xl text-sky-300">
-            ⚙
-          </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-white">Backend</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">PHP</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Laravel</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">CodeIgniter</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">REST API</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Node.js</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">VB.NET</span>
-          </div>
-        </div>
-
-        <!-- Frontend -->
-        <div class="gsap-reveal glass glass-hover rounded-3xl p-6">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-400/15 text-xl text-emerald-300">
-            ◐
-          </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-white">Frontend</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">JavaScript</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">jQuery</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">React</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Next.js</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Vue.js</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">AngularJS</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Tailwind CSS</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">Bootstrap</span>
-          </div>
-        </div>
-
-        <!-- Database -->
-        <div class="gsap-reveal glass glass-hover rounded-3xl p-6">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/15 text-xl text-sky-300">
-            ⛁
-          </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-white">Database</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">MySQL</span>
-            <span class="rounded-lg border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 font-mono text-xs text-sky-200">PostgreSQL</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">MongoDB</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">SQL Server</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">Oracle</span>
-          </div>
-        </div>
-
-        <!-- Other Tech -->
-        <div class="gsap-reveal glass glass-hover rounded-3xl p-6">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-400/15 text-xl text-emerald-300">
-            ◇
-          </div>
-          <h3 class="mt-4 font-display text-lg font-bold text-white">Other Tech</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">Git</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">Google Maps API</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Payment Gateway</span>
-            <span class="rounded-lg border border-sky-400/20 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-sky-100">Flutter</span>
-            <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Playwright</span>
-            <span class="rounded-lg border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 font-mono text-xs text-sky-200">Docker</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 — PORTFOLIO -->
-    <section id="portfolio" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <div class="gsap-reveal mb-10">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">04 — Portfolio</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Selected Projects
-        </h2>
-        <p class="mt-2 max-w-2xl text-sm text-sky-200/75 sm:text-base">
-          Four categories of work spanning business systems, e-commerce, custom web apps, and SaaS platforms.
-        </p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <!-- 01 Business Management Systems -->
-        <article class="gsap-reveal glass glass-hover group overflow-hidden rounded-3xl">
-          <div class="relative h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
-              alt="Business Management Systems"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040d16] via-[#040d16]/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 rounded-full border border-emerald-400/40 bg-[#040d16]/80 px-3 py-1 font-mono text-xs font-bold text-emerald-300 backdrop-blur-md">
-              01
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-xl font-bold text-white">Business Management Systems</h3>
-            <p class="mt-2 text-sm text-sky-100/75">
-              Enterprise-grade management systems for accounting, HR, and operations.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Accounting IS</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">HRIS</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Warehouse</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Workshop</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">ERP</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 02 E-Commerce & Online Platforms -->
-        <article class="gsap-reveal glass glass-hover group overflow-hidden rounded-3xl">
-          <div class="relative h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
-              alt="E-Commerce & Online Platforms"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040d16] via-[#040d16]/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 rounded-full border border-sky-400/40 bg-[#040d16]/80 px-3 py-1 font-mono text-xs font-bold text-sky-300 backdrop-blur-md">
-              02
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-xl font-bold text-white">E-Commerce &amp; Online Platforms</h3>
-            <p class="mt-2 text-sm text-sky-100/75">
-              Marketplaces, membership systems, and payment-integrated commerce.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Online Shop</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Membership</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">MLM System</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Plant Market</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Payments</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03 Custom Web Applications -->
-        <article class="gsap-reveal glass glass-hover group overflow-hidden rounded-3xl">
-          <div class="relative h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
-              alt="Custom Web Applications"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040d16] via-[#040d16]/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 rounded-full border border-emerald-400/40 bg-[#040d16]/80 px-3 py-1 font-mono text-xs font-bold text-emerald-300 backdrop-blur-md">
-              03
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-xl font-bold text-white">Custom Web Applications</h3>
-            <p class="mt-2 text-sm text-sky-100/75">
-              Bespoke web apps for property, bookings, GIS, and company profiles.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Property Mgmt</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Booking</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Worship GIS</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">CMS Profile</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Mobile Web</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04 SaaS & Digital Platforms -->
-        <article class="gsap-reveal glass glass-hover group overflow-hidden rounded-3xl">
-          <div class="relative h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
-              alt="SaaS & Digital Platforms"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040d16] via-[#040d16]/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 rounded-full border border-sky-400/40 bg-[#040d16]/80 px-3 py-1 font-mono text-xs font-bold text-sky-300 backdrop-blur-md">
-              04
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="font-display text-xl font-bold text-white">SaaS &amp; Digital Platforms</h3>
-            <p class="mt-2 text-sm text-sky-100/75">
-              Multi-tenant and subscription-based digital products.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Music Royalty</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Ticketing</span>
-              <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-200">Multi-tenant</span>
-              <span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200">Subscription</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 — CONTACT -->
-    <section id="contact" class="mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-8 sm:pt-20">
-      <div class="gsap-reveal glass relative overflow-hidden rounded-3xl p-7 sm:p-12">
-        <div class="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-gradient-to-tr from-emerald-400/25 to-sky-400/25 blur-3xl"></div>
-
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">05 — Contact</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Let's build something great.
-        </h2>
-        <p class="mt-3 max-w-2xl text-base text-sky-100/80">
-          Whether you need a business system, an e-commerce platform, or a custom web app — I'm open to freelance projects and collaborations.
-        </p>
-
-        <!-- Primary Action Buttons -->
-        <div class="mt-7 flex flex-wrap items-center gap-4">
-          <a
-            href="https://wa.me/6280000000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="neon-btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950"
-          >
-            <span>Chat on WhatsApp</span>
-            <span aria-hidden="true" class="font-bold">→</span>
-          </a>
-
-          <a
-            href="mailto:hello@maizier.dev"
-            class="glass glass-hover inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-emerald-200"
-          >
-            <span>✉ Email Me</span>
-          </a>
-        </div>
-
-        <!-- Info Cards Grid -->
-        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-2xl border border-sky-400/15 bg-sky-950/45 p-4 backdrop-blur-md">
-            <div class="text-xs font-medium text-sky-300/75">📧 Email</div>
-            <a href="mailto:hello@maizier.dev" class="mt-1 block font-mono text-sm font-semibold text-white transition hover:text-emerald-300">
-              hello@maizier.dev
-            </a>
-          </div>
-
-          <div class="rounded-2xl border border-sky-400/15 bg-sky-950/45 p-4 backdrop-blur-md">
-            <div class="text-xs font-medium text-sky-300/75">WhatsApp</div>
-            <div class="mt-1 font-mono text-sm font-semibold text-emerald-300">
-              +62 800-0000-0000
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-sky-400/15 bg-sky-950/45 p-4 backdrop-blur-md">
-            <div class="text-xs font-medium text-sky-300/75">💼 Status</div>
-            <div class="mt-1 text-sm font-semibold text-white">
-              Available · Jakarta, ID
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-sky-400/15 bg-sky-950/45 p-4 backdrop-blur-md">
-            <div class="text-xs font-medium text-sky-300/75">⏱ Response</div>
-            <div class="mt-1 text-sm font-semibold text-sky-200">
-              Usually within 24h
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-sky-400/15 bg-[#030910]/80 py-6 text-center text-xs text-sky-200/60 backdrop-blur-md">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      © <span id="year"></span> Maizier Barid — Software Developer &amp; Full-Stack Web Engineer.
-    </div>
-  </footer>
-
-  <!-- Lenis + GSAP ScrollTrigger Initialization -->
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Initialize Lenis smooth scroll
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    // Register GSAP ScrollTrigger & sync with Lenis
-    gsap.registerPlugin(ScrollTrigger);
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    // Anchor smooth scroll via Lenis
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId && targetId.length > 1) {
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            lenis.scrollTo(targetEl, { offset: -72 });
+        colors: {
+          ink: {
+            900: '#020617',
+            800: '#040b25',
+            700: '#0a1545',
+          },
+          glass: {
+            border: 'rgba(125, 211, 252, 0.18)',
+            soft: 'rgba(14, 165, 233, 0.08)',
           }
         }
-      });
-    });
+      }
+    }
+  }
+</script>
 
-    // Hero staggered entrance
-    gsap.from('.hero-stagger', {
-      y: 28,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.14,
-      ease: 'power3.out',
-      clearProps: 'transform',
-    });
+<style>
+  :root{
+    --bg-1:#020617;
+    --bg-2:#04103a;
+    --bg-3:#07208a;
+    --accent:#38bdf8;
+    --accent-2:#818cf8;
+    --accent-3:#22d3ee;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--bg-1); color:#e2e8f0; font-family:'Plus Jakarta Sans',sans-serif; }
+  body{ overflow-x:hidden; }
+  ::selection{ background:rgba(56,189,248,0.35); color:#fff; }
 
-    // ScrollTrigger reveal for sections & cards
-    gsap.utils.toArray('.gsap-reveal').forEach((el) => {
-      gsap.from(el, {
-        y: 30,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true,
-        },
+  /* Lenis */
+  html.lenis,html.lenis body{ height:auto; }
+  .lenis.lenis-smooth{ scroll-behavior:auto !important; }
+  .lenis.lenis-stopped{ overflow:hidden; }
+
+  /* Animated gradient orbs background */
+  .orb{
+    position:fixed; border-radius:50%; filter:blur(90px); opacity:.55; z-index:0; pointer-events:none;
+    will-change:transform;
+  }
+  .orb-1{ width:520px; height:520px; background:radial-gradient(circle at 30% 30%, #1e88ff, transparent 65%); top:-120px; left:-120px; animation:float1 18s ease-in-out infinite; }
+  .orb-2{ width:640px; height:640px; background:radial-gradient(circle at 50% 50%, #6d28d9, transparent 60%); bottom:-200px; right:-160px; animation:float2 22s ease-in-out infinite; }
+  .orb-3{ width:420px; height:420px; background:radial-gradient(circle at 50% 50%, #06b6d4, transparent 60%); top:40%; left:55%; animation:float3 20s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(60px,80px) scale(1.1); } }
+  @keyframes float2{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-80px,-40px) scale(1.15); } }
+  @keyframes float3{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-40px,60px) scale(0.9); } }
+
+  /* Grid overlay */
+  .grid-overlay{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center, #000 0%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 0%, transparent 80%);
+  }
+
+  /* Glass cards */
+  .glass{
+    background:linear-gradient(135deg, rgba(15,23,42,0.55), rgba(15,23,42,0.25));
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(125,211,252,0.16);
+    box-shadow:0 10px 40px -10px rgba(2,8,32,0.6), inset 0 1px 0 0 rgba(255,255,255,0.05);
+  }
+  .glass-hover{ transition:transform .5s cubic-bezier(.22,.8,.2,1), border-color .4s, box-shadow .4s; }
+  .glass-hover:hover{
+    transform:translateY(-6px);
+    border-color:rgba(56,189,248,0.45);
+    box-shadow:0 24px 60px -12px rgba(8,32,128,0.7), inset 0 1px 0 0 rgba(255,255,255,0.08);
+  }
+
+  .glow-text{ text-shadow:0 0 30px rgba(56,189,248,0.35); }
+  .gradient-text{
+    background:linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #22d3ee 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .chip{
+    display:inline-flex; align-items:center; gap:.4rem;
+    padding:.4rem .8rem; border-radius:999px; font-size:.78rem; font-weight:500;
+    background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.22);
+    color:#bae6fd; transition:.3s;
+  }
+  .chip:hover{ background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.5); transform:translateY(-2px); }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:#020617; }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(#0ea5e9,#6366f1); border-radius:10px; }
+
+  /* Nav */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px;
+    background:linear-gradient(90deg,#38bdf8,#818cf8); transition:width .35s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+
+  /* Reveal helper (initial state) */
+  .reveal-up{ opacity:0; transform:translateY(40px); }
+  .reveal-fade{ opacity:0; }
+  .reveal-scale{ opacity:0; transform:scale(.94); }
+
+  /* Project card image */
+  .proj-img{ transition:transform .8s cubic-bezier(.22,.8,.2,1); }
+  .glass-hover:hover .proj-img{ transform:scale(1.08); }
+
+  /* Marquee */
+  .marquee{ display:flex; gap:3rem; width:max-content; animation:scroll 30s linear infinite; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* Loader */
+  #loader{ position:fixed; inset:0; z-index:100; background:#020617; display:flex; align-items:center; justify-content:center; transition:opacity .6s, visibility .6s; }
+  #loader.hide{ opacity:0; visibility:hidden; }
+  .loader-ring{ width:60px; height:60px; border:3px solid rgba(56,189,248,0.15); border-top-color:#38bdf8; border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* Cursor glow */
+  #cursor-glow{
+    position:fixed; width:400px; height:400px; border-radius:50%; pointer-events:none; z-index:1;
+    background:radial-gradient(circle, rgba(56,189,248,0.12), transparent 65%);
+    transform:translate(-50%,-50%); transition:opacity .3s; mix-blend-mode:screen;
+  }
+
+  .section-label{ font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; color:#7dd3fc; font-weight:600; }
+
+  /* Floating WhatsApp button */
+  #wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:60;
+    display:flex; align-items:center; gap:0;
+    transition:transform .4s cubic-bezier(.22,.8,.2,1), box-shadow .4s;
+  }
+  #wa-float:hover{ transform:scale(1.06); }
+  #wa-float .wa-bubble{
+    position:absolute; right:64px; top:50%; transform:translateY(-50%) translateX(8px);
+    background:#0b1220; color:#e2e8f0; font-size:.82rem; font-weight:500;
+    padding:.55rem .9rem; border-radius:10px; white-space:nowrap; opacity:0; pointer-events:none;
+    border:1px solid rgba(45,212,165,0.3); box-shadow:0 8px 24px -8px rgba(0,0,0,.6);
+    transition:opacity .3s, transform .3s;
+  }
+  #wa-float .wa-bubble::after{
+    content:''; position:absolute; right:-5px; top:50%; transform:translateY(-50%) rotate(45deg);
+    width:10px; height:10px; background:#0b1220; border-right:1px solid rgba(45,212,165,0.3); border-top:1px solid rgba(45,212,165,0.3);
+  }
+  #wa-float:hover .wa-bubble{ opacity:1; transform:translateY(-50%) translateX(0); }
+  #wa-float .wa-btn{
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg, #25D366, #128C7E);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; box-shadow:0 10px 30px -6px rgba(37,211,102,0.55);
+    position:relative;
+  }
+  #wa-float .wa-btn svg{ width:30px; height:30px; position:relative; z-index:2; }
+  #wa-float .wa-pulse{
+    position:absolute; inset:0; border-radius:50%;
+    background:rgba(37,211,102,0.6); z-index:1;
+    animation:wa-pulse 2.2s ease-out infinite;
+  }
+  @keyframes wa-pulse{
+    0%{ transform:scale(1); opacity:.55; }
+    70%{ transform:scale(1.7); opacity:0; }
+    100%{ transform:scale(1.7); opacity:0; }
+  }
+  /* Reveal state for floating button (set via gsap.fromTo, no CSS transform) */
+  #wa-float{ opacity:0; }
+
+  /* Floating Go-to-Top button */
+  #top-float{
+    position:fixed; left:24px; bottom:24px; z-index:59;
+    width:48px; height:48px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, rgba(15,23,42,0.7), rgba(15,23,42,0.45));
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border:1px solid rgba(56,189,248,0.35);
+    color:#e2e8f0; cursor:pointer;
+    box-shadow:0 10px 30px -8px rgba(2,8,32,0.6), inset 0 1px 0 0 rgba(255,255,255,0.06);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(20px) scale(.85);
+    transition:opacity .4s ease, transform .4s cubic-bezier(.22,.8,.2,1), border-color .35s, box-shadow .35s;
+  }
+  #top-float.is-visible{ opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) scale(1); }
+  #top-float:hover{
+    border-color:rgba(56,189,248,0.7);
+    box-shadow:0 14px 36px -10px rgba(56,189,248,0.4), inset 0 1px 0 0 rgba(255,255,255,0.1);
+    transform:translateY(-3px) scale(1.05);
+  }
+  #top-float svg{ width:22px; height:22px; transition:transform .35s; }
+  #top-float:hover svg{ transform:translateY(-2px); }
+  #top-float .top-label{
+    position:absolute; left:60px; top:50%; transform:translateY(-50%) translateX(-8px);
+    background:#0b1220; color:#e2e8f0; font-size:.78rem; font-weight:500;
+    padding:.45rem .8rem; border-radius:8px; white-space:nowrap; opacity:0; pointer-events:none;
+    border:1px solid rgba(56,189,248,0.3); box-shadow:0 8px 24px -8px rgba(0,0,0,.6);
+    transition:opacity .3s, transform .3s;
+  }
+  #top-float .top-label::after{
+    content:''; position:absolute; left:-5px; top:50%; transform:translateY(-50%) rotate(45deg);
+    width:10px; height:10px; background:#0b1220; border-left:1px solid rgba(56,189,248,0.3); border-bottom:1px solid rgba(56,189,248,0.3);
+  }
+  #top-float:hover .top-label{ opacity:1; transform:translateY(-50%) translateX(0); }
+</style>
+</head>
+<body class="font-body">
+
+<!-- Loader -->
+<div id="loader"><div class="loader-ring"></div></div>
+
+<!-- Cursor glow -->
+<div id="cursor-glow"></div>
+
+<!-- Background -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid-overlay"></div>
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-4">
+  <div class="glass rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between max-w-7xl mx-auto">
+    <a href="#hero" class="flex items-center gap-2 font-display font-bold text-lg">
+      <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white text-sm shadow-lg shadow-sky-500/30">M</span>
+      <span class="gradient-text">Maizier.dev</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+      <a href="#about" class="nav-link hover:text-white transition">About</a>
+      <a href="#experience" class="nav-link hover:text-white transition">Experience</a>
+      <a href="#skills" class="nav-link hover:text-white transition">Skills</a>
+      <a href="#projects" class="nav-link hover:text-white transition">Projects</a>
+      <a href="#contact" class="nav-link hover:text-white transition">Contact</a>
+    </div>
+    <a href="#contact" class="hidden md:inline-flex chip !text-sky-300 border-sky-400/40 bg-sky-500/10 hover:!bg-sky-500/20">
+      Let's talk →
+    </a>
+    <button id="menu-btn" class="md:hidden text-slate-200 text-xl">☰</button>
+  </div>
+  <div id="mobile-menu" class="md:hidden hidden mt-3 glass rounded-2xl px-5 py-4 flex-col gap-3 text-slate-200 max-w-7xl mx-auto">
+    <a href="#about" class="mob-link block py-1">About</a>
+    <a href="#experience" class="mob-link block py-1">Experience</a>
+    <a href="#skills" class="mob-link block py-1">Skills</a>
+    <a href="#projects" class="mob-link block py-1">Projects</a>
+    <a href="#contact" class="mob-link block py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center px-6 md:px-10 pt-28 pb-16 z-10">
+  <div class="max-w-7xl mx-auto w-full grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <div class="hero-chip chip mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Available for new projects
+      </div>
+      <h1 class="font-display font-bold text-5xl md:text-7xl leading-[1.05] mb-6">
+        <span class="hero-line block text-slate-100 glow-text">Hi, I'm</span>
+        <span class="hero-line block gradient-text">Maizier Barid</span>
+      </h1>
+      <p class="hero-sub text-lg md:text-xl text-slate-300/90 max-w-xl mb-8 leading-relaxed">
+        Software Developer & Full-Stack Web Engineer. I transform business requirements into
+        practical, efficient, and user-friendly software — from accounting systems to SaaS platforms.
+      </p>
+      <div class="hero-cta flex flex-wrap gap-4 mb-10">
+        <a href="https://wa.me/6280000000000?text=Hi%20Maizier%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="group px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+          <span>Hire Me / Start a Project</span>
+          <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a href="#projects" class="px-6 py-3 rounded-xl glass glass-hover text-slate-100 font-medium flex items-center gap-2">
+          <span>View Projects</span>
+        </a>
+      </div>
+      <div class="hero-stats flex gap-8">
+        <div>
+          <div class="font-display text-3xl font-bold gradient-text" data-count="13">0</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Years building</div>
+        </div>
+        <div class="w-px bg-slate-700"></div>
+        <div>
+          <div class="font-display text-3xl font-bold gradient-text" data-count="40">0</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Projects shipped</div>
+        </div>
+        <div class="w-px bg-slate-700"></div>
+        <div>
+          <div class="font-display text-3xl font-bold gradient-text" data-count="15">0</div>
+          <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Tech stack</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-5">
+      <div class="hero-card relative">
+        <div class="glass rounded-3xl p-8 relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-sky-500/30 rounded-full blur-3xl"></div>
+          <div class="flex items-center gap-5 mb-6 relative">
+            <div class="relative shrink-0">
+              <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=300&q=80" alt="Maizier Barid avatar" class="w-24 h-24 rounded-2xl object-cover ring-2 ring-sky-400/60 shadow-xl shadow-indigo-500/40" loading="lazy">
+              <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-400 ring-2 ring-slate-900 flex items-center justify-center text-[10px] text-slate-900 font-bold">●</span>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-xl text-white">Maizier Barid</div>
+              <div class="text-sm text-sky-300">Full-Stack Engineer · ID</div>
+            </div>
+          </div>
+          <div class="space-y-3 text-sm relative">
+            <div class="flex justify-between py-2 border-b border-slate-700/50">
+              <span class="text-slate-400">Role</span><span class="text-slate-100">Software Developer</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-700/50">
+              <span class="text-slate-400">Focus</span><span class="text-slate-100">Web · SaaS · ERP</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-700/50">
+              <span class="text-slate-400">Backend</span><span class="text-slate-100">PHP · Laravel · Node.js</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-700/50">
+              <span class="text-slate-400">Frontend</span><span class="text-slate-100">React · Next · Vue</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-slate-400">Database</span><span class="text-slate-100">MySQL · Postgres · Mongo</span>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 relative">
+            <span class="chip">Laravel</span>
+            <span class="chip">React</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Vue</span>
+            <span class="chip">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-500 text-xs flex flex-col items-center gap-2 hero-hint">
+    <span>Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-sky-400 to-transparent"></div>
+  </div>
+</section>
+
+<!-- Marquee divider -->
+<div class="relative z-10 py-6 overflow-hidden border-y border-sky-500/10 bg-slate-950/40">
+  <div class="marquee text-2xl md:text-3xl font-display font-semibold text-slate-600">
+    <span class="flex gap-12 pr-12">
+      <span>Business Systems</span><span>•</span>
+      <span class="text-sky-400">E-Commerce</span><span>•</span>
+      <span>SaaS Platforms</span><span>•</span>
+      <span class="text-indigo-400">Custom Web Apps</span><span>•</span>
+      <span>ERP</span><span>•</span>
+      <span class="text-cyan-400">API Integrations</span><span>•</span>
+    </span>
+    <span class="flex gap-12 pr-12">
+      <span>Business Systems</span><span>•</span>
+      <span class="text-sky-400">E-Commerce</span><span>•</span>
+      <span>SaaS Platforms</span><span>•</span>
+      <span class="text-indigo-400">Custom Web Apps</span><span>•</span>
+      <span>ERP</span><span>•</span>
+      <span class="text-cyan-400">API Integrations</span><span>•</span>
+    </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="relative z-10 px-6 md:px-10 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-5 reveal-up">
+      <div class="section-label mb-3">01 — About</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl text-white leading-tight mb-6">
+        Building reliable <span class="gradient-text">digital products</span> that solve real business problems.
+      </h2>
+      <div class="glass rounded-2xl p-5 mt-8">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80"
+             alt="Coding workspace" class="rounded-xl w-full h-56 object-cover proj-img" loading="lazy"/>
+        <div class="mt-4 text-sm text-slate-400">Workspace · Late-night builds</div>
+      </div>
+    </div>
+
+    <div class="md:col-span-7 reveal-up">
+      <p class="text-lg text-slate-300 leading-relaxed mb-6">
+        I'm <span class="text-white font-semibold">Maizier Barid</span> — a Software Developer and Full-Stack Web Engineer
+        with experience in building web applications, business management systems, and custom software solutions.
+      </p>
+      <p class="text-slate-400 leading-relaxed mb-6">
+        My journey in software development has involved working across various technologies and industries —
+        from business administration systems and e-commerce platforms to enterprise applications and modern web-based solutions.
+        I enjoy transforming business requirements into practical, efficient, and user-friendly software.
+      </p>
+      <p class="text-slate-400 leading-relaxed mb-10">
+        My focus is on building reliable digital products that solve real business problems, improve operational efficiency,
+        and support business growth.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="glass glass-hover rounded-xl p-5">
+          <div class="text-2xl mb-2">🎯</div>
+          <div class="font-semibold text-white text-sm mb-1">Practical</div>
+          <div class="text-xs text-slate-400">Solutions that fit real business workflows.</div>
+        </div>
+        <div class="glass glass-hover rounded-xl p-5">
+          <div class="text-2xl mb-2">⚡</div>
+          <div class="font-semibold text-white text-sm mb-1">Efficient</div>
+          <div class="text-xs text-slate-400">Optimized for performance and maintainability.</div>
+        </div>
+        <div class="glass glass-hover rounded-xl p-5">
+          <div class="text-2xl mb-2">🤝</div>
+          <div class="font-semibold text-white text-sm mb-1">User-friendly</div>
+          <div class="text-xs text-slate-400">Interfaces that feel natural to use.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="relative z-10 px-6 md:px-10 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <div class="section-label mb-3">02 — Experience</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Professional <span class="gradient-text">Journey</span></h2>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto">
+      <!-- timeline line -->
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-sky-500/0 via-sky-500/40 to-sky-500/0 md:-translate-x-1/2"></div>
+
+      <div class="space-y-12">
+        <!-- Item 1 -->
+        <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-12">
+          <div class="md:text-right md:pr-12 pl-12 md:pl-0">
+            <div class="glass glass-hover rounded-2xl p-6">
+              <div class="text-xs text-sky-300 mb-2 font-medium">March 2011 — Present</div>
+              <h3 class="font-display font-semibold text-xl text-white mb-1">Software & Web Developer</h3>
+              <div class="text-sm text-indigo-300 mb-4">Trubuz / TechnoHard</div>
+              <ul class="text-sm text-slate-400 space-y-2">
+                <li>· Web application development</li>
+                <li>· Business management systems</li>
+                <li>· Desktop application development</li>
+                <li>· Database architecture</li>
+                <li>· API and third-party integrations</li>
+                <li>· Application maintenance</li>
+              </ul>
+            </div>
+          </div>
+          <div class="hidden md:block"></div>
+          <div class="absolute left-4 md:left-1/2 top-6 w-3 h-3 rounded-full bg-sky-400 ring-4 ring-sky-500/20 md:-translate-x-1/2"></div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-12">
+          <div class="hidden md:block"></div>
+          <div class="md:pl-12 pl-12">
+            <div class="glass glass-hover rounded-2xl p-6">
+              <div class="text-xs text-sky-300 mb-2 font-medium">Freelance — Ongoing</div>
+              <h3 class="font-display font-semibold text-xl text-white mb-1">Freelance Software Developer</h3>
+              <div class="text-sm text-indigo-300 mb-4">Independent Projects</div>
+              <ul class="text-sm text-slate-400 space-y-2">
+                <li>· Custom web application development</li>
+                <li>· E-commerce and booking systems</li>
+                <li>· Management information systems</li>
+                <li>· Business process automation</li>
+              </ul>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 top-6 w-3 h-3 rounded-full bg-indigo-400 ring-4 ring-indigo-500/20 md:-translate-x-1/2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="relative z-10 px-6 md:px-10 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <div class="section-label mb-3">03 — Skills</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Technology <span class="gradient-text">Stack</span></h2>
+      <p class="text-slate-400 mt-4 max-w-2xl mx-auto">A versatile toolkit spanning backend, frontend, databases, and modern dev workflows.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Backend -->
+      <div class="reveal-up glass glass-hover rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300">⚙</div>
+          <h3 class="font-display font-semibold text-white">Backend</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">PHP</span>
+          <span class="chip">Laravel</span>
+          <span class="chip">CodeIgniter</span>
+          <span class="chip">REST API</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">VB.NET</span>
+        </div>
+      </div>
+
+      <!-- Frontend -->
+      <div class="reveal-up glass glass-hover rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">◐</div>
+          <h3 class="font-display font-semibold text-white">Frontend</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">JavaScript</span>
+          <span class="chip">jQuery</span>
+          <span class="chip">React</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">Vue.js</span>
+          <span class="chip">AngularJS</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div class="reveal-up glass glass-hover rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300">⛁</div>
+          <h3 class="font-display font-semibold text-white">Database</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">MySQL</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">SQL Server</span>
+          <span class="chip">Oracle</span>
+        </div>
+      </div>
+
+      <!-- Other -->
+      <div class="reveal-up glass glass-hover rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300">◇</div>
+          <h3 class="font-display font-semibold text-white">Other Tech</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">Git</span>
+          <span class="chip">Google Maps API</span>
+          <span class="chip">Payment Gateway</span>
+          <span class="chip">Flutter</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">Docker</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative z-10 px-6 md:px-10 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <div class="section-label mb-3">04 — Portfolio</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Selected <span class="gradient-text">Projects</span></h2>
+      <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Four categories of work spanning business systems, e-commerce, custom web apps, and SaaS platforms.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Project 01 -->
+      <article class="reveal-up glass glass-hover rounded-3xl overflow-hidden group">
+        <div class="relative h-60 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=80"
+               alt="Business Management Systems" class="proj-img w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          <div class="absolute top-4 left-4 chip !bg-sky-500/20 !border-sky-400/40 text-sky-200">01</div>
+        </div>
+        <div class="p-6 md:p-7">
+          <h3 class="font-display font-semibold text-2xl text-white mb-2">Business Management Systems</h3>
+          <p class="text-sm text-slate-400 mb-4">Enterprise-grade management systems for accounting, HR, and operations.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip">Accounting IS</span>
+            <span class="chip">HRIS</span>
+            <span class="chip">Warehouse</span>
+            <span class="chip">Workshop</span>
+            <span class="chip">ERP</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 02 -->
+      <article class="reveal-up glass glass-hover rounded-3xl overflow-hidden group">
+        <div class="relative h-60 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=80"
+               alt="E-Commerce & Online Platforms" class="proj-img w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          <div class="absolute top-4 left-4 chip !bg-indigo-500/20 !border-indigo-400/40 text-indigo-200">02</div>
+        </div>
+        <div class="p-6 md:p-7">
+          <h3 class="font-display font-semibold text-2xl text-white mb-2">E-Commerce & Online Platforms</h3>
+          <p class="text-sm text-slate-400 mb-4">Marketplaces, membership systems, and payment-integrated commerce.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip">Online Shop</span>
+            <span class="chip">Membership</span>
+            <span class="chip">MLM System</span>
+            <span class="chip">Plant Market</span>
+            <span class="chip">Payments</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03 -->
+      <article class="reveal-up glass glass-hover rounded-3xl overflow-hidden group">
+        <div class="relative h-60 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80"
+               alt="Custom Web Applications" class="proj-img w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          <div class="absolute top-4 left-4 chip !bg-cyan-500/20 !border-cyan-400/40 text-cyan-200">03</div>
+        </div>
+        <div class="p-6 md:p-7">
+          <h3 class="font-display font-semibold text-2xl text-white mb-2">Custom Web Applications</h3>
+          <p class="text-sm text-slate-400 mb-4">Bespoke web apps for property, bookings, GIS, and company profiles.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip">Property Mgmt</span>
+            <span class="chip">Booking</span>
+            <span class="chip">Worship GIS</span>
+            <span class="chip">CMS Profile</span>
+            <span class="chip">Mobile Web</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 04 -->
+      <article class="reveal-up glass glass-hover rounded-3xl overflow-hidden group">
+        <div class="relative h-60 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1100&q=80"
+               alt="SaaS & Digital Platforms" class="proj-img w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          <div class="absolute top-4 left-4 chip !bg-emerald-500/20 !border-emerald-400/40 text-emerald-200">04</div>
+        </div>
+        <div class="p-6 md:p-7">
+          <h3 class="font-display font-semibold text-2xl text-white mb-2">SaaS & Digital Platforms</h3>
+          <p class="text-sm text-slate-400 mb-4">Multi-tenant and subscription-based digital products.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip">Music Royalty</span>
+            <span class="chip">Ticketing</span>
+            <span class="chip">Multi-tenant</span>
+            <span class="chip">Subscription</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative z-10 px-6 md:px-10 py-24 md:py-32">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass rounded-3xl p-8 md:p-14 relative overflow-hidden reveal-up">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
+
+      <div class="relative grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="section-label mb-3">05 — Contact</div>
+          <h2 class="font-display font-bold text-4xl md:text-5xl text-white leading-tight mb-5">
+            Let's build <span class="gradient-text">something great.</span>
+          </h2>
+          <p class="text-slate-300 mb-8 leading-relaxed">
+            Whether you need a business system, an e-commerce platform, or a custom web app —
+            I'm open to freelance projects and collaborations.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://wa.me/6280000000000?text=Hi%20Maizier%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="cta-wa group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 text-white font-semibold shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all hover:-translate-y-0.5">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+              <span>Chat on WhatsApp</span>
+              <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a href="mailto:hello@maizier.dev" class="chip !text-base !px-5 !py-3.5 hover:!bg-sky-500/25">
+              ✉ Email Me
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="glass rounded-xl p-4 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300">📧</div>
+            <div>
+              <div class="text-xs text-slate-400">Email</div>
+              <div class="text-sm text-white">hello@maizier.dev</div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-4 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">WhatsApp</div>
+              <div class="text-sm text-white">+62 800-0000-0000</div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-4 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">💼</div>
+            <div>
+              <div class="text-xs text-slate-400">Status</div>
+              <div class="text-sm text-white">Available · Jakarta, ID</div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-4 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300">⏱</div>
+            <div>
+              <div class="text-xs text-slate-400">Response</div>
+              <div class="text-sm text-white">Usually within 24h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative z-10 px-6 md:px-10 py-10 border-t border-slate-800/50">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <div class="flex items-center gap-2">
+      <span class="w-6 h-6 rounded-md bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold">M</span>
+      <span>© 2026 Maizier Barid. All rights reserved.</span>
+    </div>
+    <div class="flex gap-5 pr-20 md:pr-24">
+      <a href="#hero" class="hover:text-sky-300 transition">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp button -->
+<a id="wa-float" href="https://wa.me/6280000000000?text=Hi%20Maizier%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="wa-bubble">Chat with me on WhatsApp 💬</span>
+  <span class="wa-btn">
+    <span class="wa-pulse"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+  </span>
+</a>
+
+<!-- Floating Go-to-Top button -->
+<button id="top-float" aria-label="Scroll to top">
+  <span class="top-label">Back to top ↑</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ---------- Loader ---------- */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 400);
+});
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('hidden');
+  mobileMenu.classList.toggle('flex');
+});
+document.querySelectorAll('.mob-link').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.add('hidden');
+  mobileMenu.classList.remove('flex');
+}));
+
+/* ---------- Cursor glow ---------- */
+const glow = document.getElementById('cursor-glow');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let gx = mx, gy = my;
+window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function rafGlow(){
+  gx += (mx - gx) * 0.12;
+  gy += (my - gy) * 0.12;
+  glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%,-50%)`;
+  requestAnimationFrame(rafGlow);
+}
+rafGlow();
+
+/* ---------- Lenis smooth scroll ---------- */
+const lenis = new Lenis({
+  duration: 1.15,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+});
+function rafLenis(time){ lenis.raf(time); requestAnimationFrame(rafLenis); }
+requestAnimationFrame(rafLenis);
+
+/* ---------- GSAP + ScrollTrigger ---------- */
+gsap.registerPlugin(ScrollTrigger);
+lenis.on('scroll', ScrollTrigger.update);
+
+/* Hero intro */
+const heroTl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+heroTl
+  .to('.hero-chip', { opacity:1, y:0, duration:.6 })
+  .from('.hero-line', { opacity:0, y:40, stagger:.15, duration:.9 }, '-=.3')
+  .from('.hero-sub', { opacity:0, y:20, duration:.7 }, '-=.4')
+  .fromTo('.hero-cta > *', { opacity:0, y:15 }, { opacity:1, y:0, stagger:.12, duration:.5 }, '-=.3')
+  .from('.hero-stats > *', { opacity:0, y:15, stagger:.1, duration:.5 }, '-=.2')
+  .from('.hero-card', { opacity:0, scale:.9, y:30, duration:.8 }, '-=.8')
+  .from('.hero-hint', { opacity:0, y:10, duration:.5 }, '-=.3');
+
+/* Floating WhatsApp button reveal shortly after load */
+gsap.fromTo('#wa-float',
+  { opacity:0, y:20, scale:.9 },
+  { opacity:1, y:0, scale:1, duration:.8, ease:'back.out(1.7)', delay:1.6, clearProps:'transform' }
+);
+
+// Set hero initial hidden states for gsap.from
+gsap.set('.hero-chip', { opacity:0, y:20 });
+
+/* Count-up stats */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = +el.dataset.count;
+  ScrollTrigger.create({
+    trigger: el, start:'top 90%', once:true,
+    onEnter: () => {
+      gsap.to(el, {
+        innerText: target,
+        duration: 2, ease:'power1.out', snap:{ innerText:1 },
+        onUpdate: function(){ el.textContent = Math.floor(this.targets()[0].innerText); }
       });
-    });
-  </script>
+    }
+  });
+});
+
+/* Section reveals (reveal-up / reveal-fade / reveal-scale) */
+gsap.utils.toArray('.reveal-up').forEach(el => {
+  gsap.to(el, {
+    opacity:1, y:0, duration:1, ease:'power3.out',
+    scrollTrigger:{ trigger: el, start:'top 85%' }
+  });
+});
+gsap.utils.toArray('.reveal-fade').forEach(el => {
+  gsap.to(el, {
+    opacity:1, duration:1, ease:'power2.out',
+    scrollTrigger:{ trigger: el, start:'top 85%' }
+  });
+});
+gsap.utils.toArray('.reveal-scale').forEach(el => {
+  gsap.to(el, {
+    opacity:1, scale:1, duration:1, ease:'power3.out',
+    scrollTrigger:{ trigger: el, start:'top 85%' }
+  });
+});
+
+/* Active nav link */
+const sections = ['hero','about','experience','skills','projects','contact'];
+const navLinks = document.querySelectorAll('.nav-link');
+sections.forEach(id => {
+  ScrollTrigger.create({
+    trigger: '#'+id,
+    start:'top 50%', end:'bottom 50%',
+    onToggle: self => {
+      if(self.isActive){
+        navLinks.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-link[href="#${id}"]`);
+        if(a) a.classList.add('active');
+      }
+    }
+  });
+});
+
+/* Parallax orbs */
+gsap.to('.orb-1', { y:120, scrollTrigger:{ trigger:'#about', start:'top bottom', end:'bottom top', scrub:1 } });
+gsap.to('.orb-2', { y:-80, scrollTrigger:{ trigger:'#skills', start:'top bottom', end:'bottom top', scrub:1 } });
+gsap.to('.orb-3', { y:60, scrollTrigger:{ trigger:'#projects', start:'top bottom', end:'bottom top', scrub:1 } });
+
+/* Project image parallax inside card */
+gsap.utils.toArray('article .proj-img').forEach(img => {
+  gsap.fromTo(img, { yPercent:-8 }, {
+    yPercent:8, ease:'none',
+    scrollTrigger:{ trigger: img.closest('article'), start:'top bottom', end:'bottom top', scrub:true }
+  });
+});
+
+/* Smooth scroll on anchor click using Lenis */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if(id.length > 1){
+      e.preventDefault();
+      const el = document.querySelector(id);
+      if(el) lenis.scrollTo(el, { offset:-80, duration:1.4 });
+    }
+  });
+});
+
+/* ---------- Floating Go-to-Top button ---------- */
+const topBtn = document.getElementById('top-float');
+let topBtnVisible = false;
+
+function updateTopBtn(scrollY){
+  const shouldShow = scrollY > 600;
+  if(shouldShow && !topBtnVisible){
+    topBtn.classList.add('is-visible');
+    topBtnVisible = true;
+  } else if(!shouldShow && topBtnVisible){
+    topBtn.classList.remove('is-visible');
+    topBtnVisible = false;
+  }
+}
+
+// Initial check + listen to Lenis scroll
+updateTopBtn(window.scrollY);
+lenis.on('scroll', ({ scroll }) => updateTopBtn(scroll));
+
+// Click → smooth scroll to top via Lenis
+topBtn.addEventListener('click', () => {
+  lenis.scrollTo(0, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) });
+});
+</script>
 </body>
 </html>
